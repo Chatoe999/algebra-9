@@ -15,6 +15,8 @@
 
 **Приложение:** <https://chatoe999.github.io/algebra-9/>
 
+<img src="qr.png" width="220" alt="QR-код на приложение" />
+
 1. Открой ссылку в Chrome (Android) или Safari (iOS).
 2. Установи как приложение:
    - Android/Chrome: меню → **Установить приложение** / **Добавить на главный экран**.
@@ -22,7 +24,7 @@
 3. После первой загрузки приложение работает офлайн (PWA service worker).
 
 **Скачать исходники архивом:**
-<https://github.com/Chatoe999/algebra-9/archive/refs/heads/main.zip>
+<https://github.com/Chatoe999/algebra-9/releases/latest/download/algebra-9.zip>
 
 ## Запуск
 

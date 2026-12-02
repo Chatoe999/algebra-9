@@ -16,6 +16,8 @@ content are available in **Russian and English** — switch languages with the
 
 **Live app:** <https://chatoe999.github.io/algebra-9/>
 
+<img src="qr.png" width="220" alt="QR code to the live app" />
+
 1. Open the link in Chrome (Android) or Safari (iOS).
 2. Install it as an app:
    - Android/Chrome: menu → **Install app** / **Add to Home screen**.
@@ -23,7 +25,7 @@ content are available in **Russian and English** — switch languages with the
 3. After the first load the app works offline (PWA service worker).
 
 **Download the source as a ZIP:**
-<https://github.com/Chatoe999/algebra-9/archive/refs/heads/main.zip>
+<https://github.com/Chatoe999/algebra-9/releases/latest/download/algebra-9.zip>
 
 ## Run locally
 
