@@ -1,32 +1,99 @@
-# Algebra 9 — understanding trainer
+<p align="center">
+  <img src="docs/banner-en.png" alt="Algebra 9 — understanding trainer" width="100%">
+</p>
 
-[Русская версия](README.ru.md) · **English**
+<p align="center">
+  <a href="https://chatoe999.github.io/algebra-9/"><img alt="Live app" src="https://img.shields.io/badge/live-open%20the%20app-4f46e5?style=for-the-badge"></a>
+  <img alt="59 tests passing" src="https://img.shields.io/badge/tests-59%20passing-16a34a?style=for-the-badge">
+  <img alt="Offline PWA" src="https://img.shields.io/badge/PWA-offline-6d28d9?style=for-the-badge">
+  <img alt="Russian and English" src="https://img.shields.io/badge/RU%20%7C%20EN-bilingual-d97706?style=for-the-badge">
+  <img alt="No build step" src="https://img.shields.io/badge/build-none-0f172a?style=for-the-badge">
+</p>
 
-An interactive algebra app for grade 9. It is not a textbook with quizzes: each
-topic follows a cycle of short theory → a worked example step by step → practice
-with answer checking → mistake review → spaced return to the topic.
+<p align="center">
+  <b>English</b> · <a href="README.ru.md">Русский</a>
+</p>
 
-**Status:** 8 topics, 45 modules and 196 tasks. Built in: interactive graphs,
-step checking inside worked examples, meaning-based answer checking, an OGE-style
-exam mode, XP, a daily streak and a mistake log. The interface and all lesson
-content are available in **Russian and English** — switch languages with the
-`EN` / `RU` button in the header. The **Lessons** tab lists every topic and
-module, so you can open any lesson in any order — nothing is locked.
+**Algebra 9** is not a textbook with quizzes. Each topic follows a cycle:
+short theory → a worked example step by step → practice with meaning-based
+answer checking → mistake review → a spaced return to the topic.
+
+It is a static app: **no build step, no Node.js, no framework, no CDN**. Just
+HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
+
+> **8 topics · 45 lessons · 196 tasks · 78 OGE tasks · RU / EN**
 
 ## Open on your phone
 
-**Live app:** <https://chatoe999.github.io/algebra-9/>
+<table>
+<tr>
+<td width="250" align="center">
+  <img src="qr.png" width="210" alt="QR code to the live app">
+</td>
+<td>
 
-<img src="qr.png" width="220" alt="QR code to the live app" />
+**Live app:** <https://chatoe999.github.io/algebra-9/>
 
 1. Open the link in Chrome (Android) or Safari (iOS).
 2. Install it as an app:
-   - Android/Chrome: menu → **Install app** / **Add to Home screen**.
-   - iPhone/Safari: Share → **Add to Home Screen**.
-3. After the first load the app works offline (PWA service worker).
+   - **Android / Chrome:** menu → **Install app** / **Add to Home screen**.
+   - **iPhone / Safari:** Share → **Add to Home Screen**.
+3. After the first load the app works offline.
 
-**Download the source as a ZIP:**
-<https://github.com/Chatoe999/algebra-9/releases/latest/download/algebra-9.zip>
+**Download the source:** [**algebra-9.zip**](https://github.com/Chatoe999/algebra-9/releases/latest/download/algebra-9.zip)
+
+</td>
+</tr>
+</table>
+
+## Screenshots
+
+<table>
+<tr>
+<td><img src="docs/screenshots/catalog-en.png" alt="Topic catalog" width="100%"></td>
+<td><img src="docs/screenshots/lesson-ru-graph.png" alt="Interactive graph" width="100%"></td>
+<td><img src="docs/screenshots/oge-ru.png" alt="OGE exam mode" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>Topic catalog</sub></td>
+<td align="center"><sub>Interactive graph</sub></td>
+<td align="center"><sub>OGE exam mode</sub></td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-catalog.png" width="250" alt="Catalog on a phone">
+  &nbsp;&nbsp;&nbsp;
+  <img src="docs/screenshots/mobile-lessons.png" width="250" alt="All lessons on a phone">
+</p>
+
+<p align="center"><sub>Mobile layout: catalog and the “All lessons” list</sub></p>
+
+## What is inside
+
+- **8 topics, 45 lessons, 196 tasks** — quadratic functions, quadratic
+  inequalities, systems of equations, arithmetic and geometric progressions,
+  combinatorics and statistics, powers and roots, and solving problems with
+  systems of equations.
+- **Russian and English** — the whole interface *and* all lesson content.
+  Switch with the `EN` / `RU` button in the header; the choice is remembered.
+- **Any lesson in any order** — the **Lessons** tab lists every topic and
+  module. Progress never locks a lesson, so you can jump forward or return to
+  an old topic at any time.
+- **Step checking** — inside worked examples you enter intermediate results,
+  not just the final answer.
+- **Meaning-based checking** — `2(x−1)²` is accepted as `2x^2-4x+2`, `3sqrt(2)`
+  as `3√2`, and intervals can be written as `(2; 3)`, `[−2; 2]` or
+  `x < 1 or x > 4`.
+- **Interactive SVG graphs** — drag the vertex and move sliders; the graph is
+  built from scratch, with no plotting library.
+- **OGE exam mode** — a timed set of 10 mixed tasks with a score and an
+  explanation after every answer.
+- **Mistake log** — wrong answers are explained and scheduled for review.
+- **XP, levels and a daily streak** — XP is awarded only for the first correct
+  solve, so replaying cannot farm it.
+- **Installable PWA** — manifest, icons, service worker and a full offline
+  cache.
 
 ## Run locally
 
@@ -38,37 +105,31 @@ cd Algebra9
 python3 -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765/`.
+Open `http://127.0.0.1:8765/`. Or run `./serve.sh`.
 
-Or:
-
-```bash
-./serve.sh
-```
-
-For offline mode (PWA) you need `http://localhost` or `https://`. On `localhost`
+For offline mode (PWA) you need `http://localhost` or `https`. On `localhost`
 the service worker is disabled by default so edits are picked up immediately.
 Force it with `http://127.0.0.1:8765/?sw=1`.
 
 ## Tests
 
-Open `http://127.0.0.1:8765/tests.html`.
+Open `http://127.0.0.1:8765/tests.html`. **All 59 browser tests pass.**
 
-The 59 browser tests cover:
+They cover:
 
 - the expression parser and operator precedence, `sqrt`/`cbrt`/`abs`,
   Unicode minus, `√` and `∛`, Cyrillic `х`;
 - formula equivalence (`(x+1)^2` ≡ `x^2+2x+1`);
-- numeric answers, commas, fractions, `x = ...`;
+- numeric answers, decimal commas, fractions, `x = ...`;
 - intervals and unions: `(2; 3)`, `[−2; 2]`, `x < 1 or x > 4`;
 - number pairs: `x = 2, y = 3`, `(2; 3)`, `3 and 4`;
-- content consistency: unique ids, valid choice indexes, every answer and every
-  example step accepted by its own answer, wrong answers rejected, every topic
-  has OGE tasks;
-- full English coverage: every module, task, fact, block and option is
-  translated, and answers/option order are unchanged.
+- content consistency: unique ids, valid choice indexes, every answer and
+  every example step accepted by its own answer, wrong answers rejected, every
+  topic has OGE tasks;
+- full English coverage: every module, task, fact, block, theory check and
+  option is translated, while answers and option order stay unchanged.
 
-## What is inside
+## Project structure
 
 ```
 index.html            shell, header, bottom navigation
@@ -91,15 +152,17 @@ js/
   content/en/         English overlays for every topic
   content/localize.js merges an overlay onto the Russian base course
   views/catalog.js    topic catalog and progress
+  views/lessons.js    the full “All lessons” list
   views/              course map, lesson, OGE, mistakes, profile
+docs/
+  banner-*.png        README banners
+  screenshots/        app screenshots
 ```
 
 ## How to add a topic
 
 A topic is data, not code. Copy the structure of `js/content/quadratic.js` and
 register it in `js/content/index.js`.
-
-Module:
 
 ```js
 {
@@ -162,10 +225,8 @@ verifies that the overlay is complete.
 ## Progress
 
 Stored in `localStorage` under `algebra9.progress.v1`. The interface language is
-stored under `algebra9.lang.v1`. XP is awarded only for the first correct solve,
-so repeated playthroughs cannot farm it.
-
-You can reset progress or download a copy in the **Profile** section.
+stored under `algebra9.lang.v1`. You can reset progress or download a copy in
+the **Profile** section.
 
 ## Limitations
 
@@ -174,3 +235,9 @@ You can reset progress or download a copy in the **Profile** section.
   next review is scheduled for the following day;
 - no accounts and no cross-device sync;
 - the graph is custom and formulas are HTML + Unicode rather than KaTeX.
+
+---
+
+<p align="center">
+  <sub>Made with vanilla HTML, CSS and JavaScript · no build step · <a href="https://chatoe999.github.io/algebra-9/">open the app</a></sub>
+</p>
