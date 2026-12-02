@@ -50,7 +50,7 @@
 
 <table>
 <tr>
-<td><img src="docs/screenshots/catalog-en.png" alt="Каталог тем" width="100%"></td>
+<td><img src="docs/screenshots/catalog-ru.png" alt="Каталог тем" width="100%"></td>
 <td><img src="docs/screenshots/lesson-ru-graph.png" alt="Интерактивный график" width="100%"></td>
 <td><img src="docs/screenshots/oge-ru.png" alt="Режим ОГЭ" width="100%"></td>
 </tr>

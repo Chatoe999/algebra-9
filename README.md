@@ -51,7 +51,7 @@ HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
 <table>
 <tr>
 <td><img src="docs/screenshots/catalog-en.png" alt="Topic catalog" width="100%"></td>
-<td><img src="docs/screenshots/lesson-ru-graph.png" alt="Interactive graph" width="100%"></td>
+<td><img src="docs/screenshots/lesson-en-graph.png" alt="Interactive graph" width="100%"></td>
 <td><img src="docs/screenshots/oge-ru.png" alt="OGE exam mode" width="100%"></td>
 </tr>
 <tr>
