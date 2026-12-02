@@ -6,11 +6,12 @@ An interactive algebra app for grade 9. It is not a textbook with quizzes: each
 topic follows a cycle of short theory → a worked example step by step → practice
 with answer checking → mistake review → spaced return to the topic.
 
-**Status:** 7 topics, 40 modules and 174 tasks. Built in: interactive graphs,
+**Status:** 8 topics, 45 modules and 196 tasks. Built in: interactive graphs,
 step checking inside worked examples, meaning-based answer checking, an OGE-style
 exam mode, XP, a daily streak and a mistake log. The interface and all lesson
 content are available in **Russian and English** — switch languages with the
-`EN` / `RU` button in the header.
+`EN` / `RU` button in the header. The **Lessons** tab lists every topic and
+module, so you can open any lesson in any order — nothing is locked.
 
 ## Open on your phone
 
@@ -86,7 +87,7 @@ js/
   graph.js            custom SVG graph with sliders and vertex dragging
   math/parser.js      expression parser (AST)
   math/check.js       checking numbers, formulas, intervals and pairs
-  content/            lessons as data (7 topics)
+  content/            lessons as data (8 topics)
   content/en/         English overlays for every topic
   content/localize.js merges an overlay onto the Russian base course
   views/catalog.js    topic catalog and progress

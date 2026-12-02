@@ -5,6 +5,7 @@ import { arithmetic } from "./arithmetic.js";
 import { geometric } from "./geometric.js";
 import { combinatorics } from "./combinatorics.js";
 import { powers } from "./powers.js";
+import { applied } from "./applied.js";
 
 import { quadraticEn } from "./en/quadratic.js";
 import { inequalitiesEn } from "./en/inequalities.js";
@@ -13,6 +14,7 @@ import { arithmeticEn } from "./en/arithmetic.js";
 import { geometricEn } from "./en/geometric.js";
 import { combinatoricsEn } from "./en/combinatorics.js";
 import { powersEn } from "./en/powers.js";
+import { appliedEn } from "./en/applied.js";
 
 import { localizeCourse } from "./localize.js";
 import { getLang } from "../i18n.js";
@@ -25,6 +27,7 @@ export const courses = [
   geometric,
   combinatorics,
   powers,
+  applied,
 ];
 
 const overlays = {
@@ -35,6 +38,7 @@ const overlays = {
   geometric: geometricEn,
   combinatorics: combinatoricsEn,
   powers: powersEn,
+  applied: appliedEn,
 };
 
 export function getCourses() {

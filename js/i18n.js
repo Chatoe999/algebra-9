@@ -53,6 +53,7 @@ const RU = {
   "title.catalog": "Алгебра 9 — тренажёр понимания",
   "title.lesson": "{name} — Алгебра 9",
   "title.course": "{name} — Алгебра 9",
+  "title.lessons": "Все уроки — Алгебра 9",
   "title.oge": "Тренажёр ОГЭ — Алгебра 9",
   "title.errors": "Дневник ошибок — Алгебра 9",
   "title.profile": "Профиль — Алгебра 9",
@@ -60,6 +61,7 @@ const RU = {
 
   "nav.sections": "Разделы",
   "nav.topics": "Темы",
+  "nav.lessons": "Уроки",
   "nav.oge": "ОГЭ",
   "nav.errors": "Ошибки",
   "nav.profile": "Профиль",
@@ -109,6 +111,12 @@ const RU = {
   "catalog.howPractice": "Практика",
   "catalog.howPracticeText": "Ответ проверяется по смыслу, а ошибка объясняется и попадает в дневник.",
   "catalog.note": "Занимайся по 10–15 минут в день. Короткие подходы работают лучше, чем один длинный раз в неделю.",
+
+  "lessons.title": "Все уроки",
+  "lessons.lead": "Полный список тем и модулей. Любой урок можно открыть сразу — прогресс ничего не блокирует.",
+  "lessons.doneLine": "{done} из {total} пройдено",
+  "lessons.courseLine": "{done} из {total} пройдено",
+  "lessons.tip": "Можно заходить в уроки в любом порядке: возвращайся к теме, когда удобно, даже если предыдущие модули ещё не пройдены.",
 
   "map.lead": "{description} {n} {modules} — от «зачем это нужно» до задач формата ОГЭ.",
   "map.repeatTopic": "Повторить тему",
@@ -301,6 +309,7 @@ const EN = {
   "title.catalog": "Algebra 9 — understanding trainer",
   "title.lesson": "{name} — Algebra 9",
   "title.course": "{name} — Algebra 9",
+  "title.lessons": "All lessons — Algebra 9",
   "title.oge": "OGE trainer — Algebra 9",
   "title.errors": "Mistake log — Algebra 9",
   "title.profile": "Profile — Algebra 9",
@@ -308,6 +317,7 @@ const EN = {
 
   "nav.sections": "Sections",
   "nav.topics": "Topics",
+  "nav.lessons": "Lessons",
   "nav.oge": "OGE",
   "nav.errors": "Mistakes",
   "nav.profile": "Profile",
@@ -357,6 +367,12 @@ const EN = {
   "catalog.howPractice": "Practice",
   "catalog.howPracticeText": "Answers are checked by meaning; mistakes are explained and saved to your log.",
   "catalog.note": "Study 10–15 minutes a day. Short sessions work better than one long one per week.",
+
+  "lessons.title": "All lessons",
+  "lessons.lead": "The full list of topics and modules. Open any lesson right away — progress never locks anything.",
+  "lessons.doneLine": "{done} of {total} done",
+  "lessons.courseLine": "{done} of {total} done",
+  "lessons.tip": "You can visit lessons in any order: come back to a topic whenever you like, even if earlier modules are not finished yet.",
 
   "map.lead": "{description} {n} {modules} — from “why do I need this” to OGE-style tasks.",
   "map.repeatTopic": "Review topic",

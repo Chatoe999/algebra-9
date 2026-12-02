@@ -2,6 +2,7 @@ import { getCourses, getCourse } from "./content/index.js";
 import { getState, subscribe, touchStreak } from "./state.js";
 import { t, toggleLang, applyStaticText, getLang } from "./i18n.js";
 import { renderCatalog } from "./views/catalog.js";
+import { renderLessons } from "./views/lessons.js";
 import { renderMap } from "./views/map.js";
 import { renderLesson, renderDone } from "./views/lesson.js";
 import { renderOge } from "./views/oge.js";
@@ -28,6 +29,7 @@ function parseHash() {
       moduleIndex: Number.isFinite(n) ? n : 0,
     };
   }
+  if (parts[0] === "lessons") return { name: "lessons" };
   if (parts[0] === "oge") return { name: "oge" };
   if (parts[0] === "errors") return { name: "errors" };
   if (parts[0] === "profile") return { name: "profile" };
@@ -59,6 +61,7 @@ function renderChrome() {
 function markTab(name) {
   const map = {
     catalog: "map",
+    lessons: "lessons",
     course: "map",
     lesson: "map",
     done: "map",
@@ -75,6 +78,7 @@ function markTab(name) {
 function setTitle(name, payload) {
   if (name === "lesson") document.title = t("title.lesson", { name: payload });
   else if (name === "course") document.title = t("title.course", { name: payload });
+  else if (name === "lessons") document.title = t("title.lessons");
   else if (name === "oge") document.title = t("title.oge");
   else if (name === "errors") document.title = t("title.errors");
   else if (name === "profile") document.title = t("title.profile");
@@ -109,6 +113,9 @@ function render() {
       const course = getCourse(route.courseId);
       renderMap(main, course);
       setTitle("course", course.title);
+    } else if (route.name === "lessons") {
+      renderLessons(main, courses);
+      setTitle("lessons");
     } else if (route.name === "oge") {
       renderOge(main, courses);
       setTitle("oge");

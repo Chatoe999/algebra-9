@@ -1,5 +1,5 @@
 /* Офлайн-кэш приложения. Версию поднимать при изменении файлов. */
-const CACHE = "algebra9-v4";
+const CACHE = "algebra9-v5";
 
 const ASSETS = [
   "./",
@@ -28,6 +28,7 @@ const ASSETS = [
   "js/content/geometric.js",
   "js/content/combinatorics.js",
   "js/content/powers.js",
+  "js/content/applied.js",
   "js/content/en/quadratic.js",
   "js/content/en/inequalities.js",
   "js/content/en/systems.js",
@@ -35,7 +36,9 @@ const ASSETS = [
   "js/content/en/geometric.js",
   "js/content/en/combinatorics.js",
   "js/content/en/powers.js",
+  "js/content/en/applied.js",
   "js/views/catalog.js",
+  "js/views/lessons.js",
   "js/views/map.js",
   "js/views/lesson.js",
   "js/views/oge.js",

@@ -43,7 +43,7 @@ function mergeBlock(base, tr) {
   if (typeof tr.caption === "string") out.caption = tr.caption;
   if (typeof tr.title === "string") out.title = tr.title;
   if (typeof tr.final === "string") out.final = tr.final;
-  if (base.check) out.check = mergeCheck(base.check, tr);
+  if (base.check) out.check = mergeCheck(base.check, tr.check || tr);
   if (Array.isArray(base.steps)) {
     const steps = Array.isArray(tr.steps) ? tr.steps : [];
     out.steps = base.steps.map((step, i) => mergeStep(step, steps[i]));
@@ -134,6 +134,20 @@ export function translationGaps(base, overlay) {
     }
     if (!Array.isArray(tr.blocks) || tr.blocks.length !== mod.blocks.length) {
       gaps.push(`${base.id}.${mod.id}.blocks`);
+    } else {
+      for (const [i, block] of mod.blocks.entries()) {
+        if (!block.check) continue;
+        const blockTr = tr.blocks[i];
+        const checkTr = blockTr?.check || blockTr;
+        if (!checkTr?.q || !checkTr?.explain) {
+          gaps.push(`${base.id}.${mod.id}.blocks[${i}].check`);
+        } else if (
+          !Array.isArray(checkTr.options) ||
+          checkTr.options.length !== block.check.options.length
+        ) {
+          gaps.push(`${base.id}.${mod.id}.blocks[${i}].check.options`);
+        }
+      }
     }
     for (const task of mod.tasks) {
       const taskTr = tr.tasks?.[task.id];
