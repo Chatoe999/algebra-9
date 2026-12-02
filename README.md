@@ -156,6 +156,7 @@ js/
   views/              course map, lesson, OGE, mistakes, profile
 docs/
   banner-*.png        README banners
+  social-preview.png  repository social preview (upload in Settings)
   screenshots/        app screenshots
 ```
 

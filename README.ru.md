@@ -156,6 +156,7 @@ js/
   views/              карта курса, урок, ОГЭ, ошибки, профиль
 docs/
   banner-*.png        баннеры для README
+  social-preview.png  обложка репозитория для соцсетей (загрузить в Settings)
   screenshots/        скриншоты приложения
 ```
 
