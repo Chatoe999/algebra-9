@@ -21,7 +21,7 @@ answer checking → mistake review → a spaced return to the topic.
 It is a static app: **no build step, no Node.js, no framework, no CDN**. Just
 HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
 
-> **8 topics · 45 lessons · 196 tasks · 78 OGE tasks · RU / EN**
+> **12 topics · 65 lessons · 276 tasks · 98 OGE tasks · RU / EN**
 
 ## Open on your phone
 
@@ -59,6 +59,16 @@ HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
 <td align="center"><sub>Interactive graph</sub></td>
 <td align="center"><sub>OGE exam mode</sub></td>
 </tr>
+<tr>
+<td><img src="docs/screenshots/catalog-new-en.png" alt="New topics" width="100%"></td>
+<td><img src="docs/screenshots/lesson-ru-practical.png" alt="Practical OGE lesson" width="100%"></td>
+<td><img src="docs/screenshots/lesson-en-equations.png" alt="Quadratic equations lesson" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><sub>New topics</sub></td>
+<td align="center"><sub>Practical OGE tasks</sub></td>
+<td align="center"><sub>Quadratic equations</sub></td>
+</tr>
 </table>
 
 <p align="center">
@@ -71,10 +81,12 @@ HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
 
 ## What is inside
 
-- **8 topics, 45 lessons, 196 tasks** — quadratic functions, quadratic
+- **12 topics, 65 lessons, 276 tasks** — quadratic functions, quadratic
   inequalities, systems of equations, arithmetic and geometric progressions,
-  combinatorics and statistics, powers and roots, and solving problems with
-  systems of equations.
+  combinatorics and statistics, powers and roots, solving problems with
+  systems of equations, quadratic equations, functions and graphs, the
+  modulus, and practical OGE tasks (tyres, a stove, a plot, phone plans and
+  paper sizes).
 - **Russian and English** — the whole interface *and* all lesson content.
   Switch with the `EN` / `RU` button in the header; the choice is remembered.
 - **Any lesson in any order** — the **Lessons** tab lists every topic and
@@ -148,7 +160,7 @@ js/
   graph.js            custom SVG graph with sliders and vertex dragging
   math/parser.js      expression parser (AST)
   math/check.js       checking numbers, formulas, intervals and pairs
-  content/            lessons as data (8 topics)
+  content/            lessons as data (12 topics)
   content/en/         English overlays for every topic
   content/localize.js merges an overlay onto the Russian base course
   views/catalog.js    topic catalog and progress
