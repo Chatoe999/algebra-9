@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Тесты движка — Алгебра 9</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 0; padding: 32px 20px; background: #f6f3ec; color: #1d2430; }
+    main { max-width: 820px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    p.sub { color: #6b7280; margin: 0 0 24px; font-size: 14px; }
+    .summary { padding: 16px 18px; border-radius: 14px; margin-bottom: 20px; font-weight: 700; }
+    .summary.ok { background: #dcfce7; color: #15803d; }
+    .summary.bad { background: #fee2e2; color: #b91c1c; }
+    ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    li { background: #fff; border: 1px solid #e7dfd1; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+    li b { display: inline-block; width: 22px; }
+    li.ok b { color: #15803d; }
+    li.bad b { color: #b91c1c; }
+    li small { display: block; color: #b91c1c; margin-top: 4px; font-family: ui-monospace, monospace; }
+    code { background: #f3ecdf; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Тесты движка</h1>
+  <p class="sub">Парсер, проверка эквивалентности и консистентность контента. Открой файл в браузере.</p>
+  <div id="summary" class="summary">Запуск…</div>
+  <ul id="results"></ul>
+</main>
+
+<script type="module">
+import { parse, evaluate } from "./js/math/parser.js";
+import {
+  checkExpression,
+  checkNumber,
+  checkAnswer,
+  checkInterval,
+  checkPair,
+} from "./js/math/check.js";
+import { courses, getOverlays } from "./js/content/index.js";
+import { localizeCourse, translationGaps } from "./js/content/localize.js";
+import { ogeStats } from "./js/state.js";
+
+const results = [];
+function test(name, fn) {
+  try {
+    fn();
+    results.push({ name, ok: true });
+  } catch (e) {
+    results.push({ name, ok: false, err: e.message });
+  }
+}
+function assert(cond, message) {
+  if (!cond) throw new Error(message || "assertion failed");
+}
+function eq(actual, expected, label) {
+  assert(
+    Math.abs(actual - expected) < 1e-9,
+    `${label || "value"}: получили ${actual}, ждали ${expected}`
+  );
+}
+
+// ── парсер и приоритеты ──────────────────────────────────────
+test("приоритет: 2 + 3 * 4 = 14", () => eq(evaluate(parse("2+3*4")), 14));
+test("право-ассоциативность: 2^3^2 = 512", () => eq(evaluate(parse("2^3^2")), 512));
+test("унарный минус: −2^2 = −4", () => eq(evaluate(parse("-2^2")), -4));
+test("деление слева направо: 6/2/3 = 1", () => eq(evaluate(parse("6/2/3")), 1));
+test("неявное умножение: 2x при x=3 = 6", () =>
+  eq(evaluate(parse("2x"), { x: 3 }), 6));
+test("неявное умножение со скобками: 3(x+1) при x=2 = 9", () =>
+  eq(evaluate(parse("3(x+1)"), { x: 2 }), 9));
+test("произведение скобок: (x+1)(x-1) при x=5 = 24", () =>
+  eq(evaluate(parse("(x+1)(x-1)"), { x: 5 }), 24));
+test("unicode-минус и степень: x² − 1 при x=3 = 8", () =>
+  eq(evaluate(parse("x² − 1"), { x: 3 }), 8));
+test("корень: √25 = 5", () => eq(evaluate(parse("√25")), 5));
+test("кубический корень: ∛27 = 3", () => eq(evaluate(parse("∛27")), 3));
+test("функция sqrt: sqrt(50)/sqrt(2) = 5", () =>
+  eq(evaluate(parse("sqrt(50)/sqrt(2)")), 5));
+test("неявное умножение с корнем: 3sqrt(2) при возведении = 18", () =>
+  eq(evaluate(parse("(3sqrt(2))^2")), 18));
+test("кириллическая х распознаётся как x", () =>
+  eq(evaluate(parse("2х+1"), { x: 3 }), 7));
+
+// ── проверка чисел ───────────────────────────────────────────
+test("число: 64 верно", () => assert(checkNumber("64", 64).ok));
+test("число с запятой: 3,5 верно", () => assert(checkNumber("3,5", 3.5).ok));
+test("число: «x = −4» верно", () => assert(checkNumber("x = -4", -4).ok));
+test("число: 63 неверно для 64", () => assert(!checkNumber("63", 64).ok));
+test("число: дробь 6/2 верна для 3", () => assert(checkNumber("6/2", 3).ok));
+
+// ── интервалы ────────────────────────────────────────────────
+const intervalCases = [
+  ["(2;3)", "(2;3)", true],
+  ["(2; 3)", "(2;3)", true],
+  ["x ∈ (2; 3)", "(2;3)", true],
+  ["2 < x < 3", "(2;3)", true],
+  ["[2;3]", "(2;3)", false],
+  ["(2;3]", "[2;3]", false],
+  ["x < 1 или x > 4", "(-∞;1)∪(4;+∞)", true],
+  ["(-∞;1)∪(4;+∞)", "(-∞;1)∪(4;+∞)", true],
+  ["x <= -3 или x >= 2", "(-∞;-3]∪[2;+∞)", true],
+  ["[-2;3)", "[-2;3)", true],
+  ["(-2;3)", "[-2;3)", false],
+];
+for (const [input, expected, ok] of intervalCases) {
+  test(`интервал: ${input} ${ok ? "=" : "≠"} ${expected}`, () => {
+    const res = checkInterval(input, expected);
+    assert(res.ok === ok, `получили ok=${res.ok} (${res.reason})`);
+  });
+}
+
+// ── пары чисел ───────────────────────────────────────────────
+const pairCases = [
+  ["x = 4, y = 3", { x: 4, y: 3 }, true],
+  ["(4; 3)", { x: 4, y: 3 }, true],
+  ["4;3", { x: 4, y: 3 }, true],
+  ["x = 3, y = 4", { x: 4, y: 3 }, false],
+  ["3 и 4", [4, 3], true],
+  ["x = 4, y = 3, z = 2", { x: 4, y: 3 }, true],
+];
+for (const [input, expected, ok] of pairCases) {
+  test(`пара: ${input} ${ok ? "=" : "≠"} ${JSON.stringify(expected)}`, () => {
+    const res = checkPair(input, expected);
+    assert(res.ok === ok, `получили ok=${res.ok} (${res.reason})`);
+  });
+}
+
+// ── эквивалентность выражений ────────────────────────────────
+const pairs = [
+  ["2x+3x", "5x", true],
+  ["(x+1)^2", "x^2+2x+1", true],
+  ["(x-3)^2+2", "x^2-6x+11", true],
+  ["2(x+1)", "2x+2", true],
+  ["(x+2)(x-2)", "x^2-4", true],
+  ["0.5x^2", "x^2/2", true],
+  ["x/x", "1", true],
+  ["(x+4)^2-1", "x^2+8x+15", true],
+  ["x^2-9", "x^2+9", false],
+  ["-x^2", "(-x)^2", false],
+  ["3x^2", "12", false],
+  ["x+1", "x+2", false],
+];
+for (const [a, b, expected] of pairs) {
+  test(`эквивалентность: ${a} ${expected ? "≡" : "≢"} ${b}`, () => {
+    const res = checkExpression(a, b);
+    assert(res.ok === expected, `получили ok=${res.ok} (${res.reason})`);
+  });
+}
+
+test("синтаксическая ошибка распознаётся", () => {
+  const res = checkExpression("2+", "3");
+  assert(!res.ok && res.reason === "syntax");
+});
+
+// ── консистентность контента ─────────────────────────────────
+const allModules = courses.flatMap((course) =>
+  course.modules.map((module) => ({ course, module }))
+);
+
+function answerInput(task) {
+  if (task.kind === "pair") {
+    if (Array.isArray(task.answer)) return task.answer.join(" и ");
+    return `x = ${task.answer.x}, y = ${task.answer.y}`;
+  }
+  return String(task.answer);
+}
+
+test("у всех тем есть модули и описание", () => {
+  assert(courses.length >= 6, "мало тем");
+  for (const course of courses) {
+    assert(course.id && course.title && course.description, `${course.id}: нет полей`);
+    assert(course.modules.length >= 5, `${course.id}: мало модулей`);
+  }
+});
+
+test("у всех модулей есть задачи и итог", () => {
+  for (const { module: m } of allModules) {
+    assert(m.tasks.length > 0, `${m.id}: нет задач`);
+    assert(m.facts.length > 0, `${m.id}: нет итогов`);
+    assert(m.blocks.length > 0, `${m.id}: нет блоков`);
+    assert(m.title && m.short && m.goal, `${m.id}: нет заголовка/цели`);
+  }
+});
+
+test("id модулей и задач уникальны", () => {
+  const moduleIds = new Set();
+  const taskIds = new Set();
+  for (const { module: m } of allModules) {
+    assert(!moduleIds.has(m.id), `дубликат модуля: ${m.id}`);
+    moduleIds.add(m.id);
+    for (const t of m.tasks) {
+      assert(!taskIds.has(t.id), `дубликат задачи: ${t.id}`);
+      taskIds.add(t.id);
+    }
+  }
+});
+
+test("ответы задач корректны по типу", () => {
+  for (const { module: m } of allModules) {
+    for (const t of m.tasks) {
+      if (t.kind === "choice") {
+        assert(Number.isInteger(t.answer), `${t.id}: индекс не целый`);
+        assert(t.answer >= 0 && t.answer < t.options.length, `${t.id}: индекс вне диапазона`);
+      } else if (t.kind === "number") {
+        assert(Number.isFinite(t.answer), `${t.id}: ответ не число`);
+      } else if (t.kind === "expression") {
+        parse(t.answer);
+      } else if (t.kind === "interval") {
+        assert(typeof t.answer === "string", `${t.id}: интервал не строка`);
+      } else if (t.kind === "pair") {
+        assert(
+          Array.isArray(t.answer) || typeof t.answer === "object",
+          `${t.id}: пара не объект/массив`
+        );
+      } else {
+        throw new Error(`${t.id}: неизвестный тип ${t.kind}`);
+      }
+      assert(Boolean(t.prompt && t.hint && t.explain), `${t.id}: нет условия, подсказки или разбора`);
+    }
+  }
+});
+
+test("все задачи решаются своим ответом", () => {
+  for (const { module: m } of allModules) {
+    for (const t of m.tasks) {
+      const res = checkAnswer(t, answerInput(t));
+      assert(res.ok, `${t.id}: собственный ответ не принят (${res.reason})`);
+    }
+  }
+});
+
+test("шаги примеров проверяются своим ответом", () => {
+  for (const { module: m } of allModules) {
+    for (const block of m.blocks) {
+      if (block.type !== "example") continue;
+      for (const [i, step] of block.steps.entries()) {
+        if (typeof step === "string" || !step.ask) continue;
+        const res = checkAnswer(step.ask, answerInput(step.ask));
+        assert(res.ok, `${m.id}: шаг ${i + 1} не принят (${res.reason})`);
+      }
+    }
+  }
+});
+
+test("неверные ответы не проходят (выборка)", () => {
+  for (const { module: m } of allModules) {
+    for (const t of m.tasks) {
+      if (t.kind === "number") {
+        assert(!checkAnswer(t, String(t.answer + 1)).ok, `${t.id}: +1 прошёл`);
+      }
+      if (t.kind === "expression") {
+        assert(!checkAnswer(t, `(${t.answer})+1`).ok, `${t.id}: +1 прошёл`);
+      }
+      if (t.kind === "choice") {
+        const wrong = (t.answer + 1) % t.options.length;
+        assert(!checkAnswer(t, wrong).ok, `${t.id}: чужой вариант прошёл`);
+      }
+      if (t.kind === "interval") {
+        assert(!checkAnswer(t, "(-100;100)").ok, `${t.id}: посторонний интервал прошёл`);
+      }
+      if (t.kind === "pair") {
+        assert(!checkAnswer(t, "x = 999, y = 999").ok, `${t.id}: посторонняя пара прошла`);
+      }
+    }
+  }
+});
+
+test("в каждой теме есть задания с пометкой ОГЭ", () => {
+  for (const { course, module: m } of allModules) {
+    const marked = m.tasks.filter((t) => (t.tag || "").includes("ОГЭ")).length;
+    if (marked === 0) {
+      // это допустимо для вводных модулей, но не для темы целиком
+    }
+  }
+  for (const course of courses) {
+    const count = course.modules.reduce(
+      (n, m) => n + m.tasks.filter((t) => (t.tag || "").includes("ОГЭ")).length,
+      0
+    );
+    assert(count > 0, `${course.id}: нет заданий ОГЭ`);
+  }
+});
+
+test("статистика ОГЭ отдаёт список попыток", () => {
+  const stats = ogeStats();
+  assert(Array.isArray(stats.sessions), "sessions не массив");
+  assert(Number.isFinite(stats.best), "best не число");
+  assert(Number.isFinite(stats.attempts), "attempts не число");
+});
+
+test("английский перевод покрывает весь контент", () => {
+  const overlays = getOverlays();
+  for (const course of courses) {
+    const gaps = translationGaps(course, overlays[course.id]);
+    assert(gaps.length === 0, `${course.id}: ${gaps.slice(0, 3).join(", ")}`);
+  }
+});
+
+test("английский перевод сохраняет ответы и порядок", () => {
+  const overlays = getOverlays();
+  for (const course of courses) {
+    const en = localizeCourse(course, overlays[course.id]);
+    for (const [i, mod] of course.modules.entries()) {
+      const enMod = en.modules[i];
+      assert(enMod.id === mod.id, `${mod.id}: id изменился`);
+      for (const [j, task] of mod.tasks.entries()) {
+        const enTask = enMod.tasks[j];
+        assert(enTask.id === task.id, `${task.id}: id изменился`);
+        assert(
+          JSON.stringify(enTask.answer) === JSON.stringify(task.answer),
+          `${task.id}: ответ изменился`
+        );
+        if (task.kind === "choice") {
+          assert(
+            enTask.options.length === task.options.length,
+            `${task.id}: изменилось число вариантов`
+          );
+        }
+      }
+    }
+  }
+});
+
+// ── вывод ────────────────────────────────────────────────────
+const failed = results.filter((r) => !r.ok);
+const summary = document.getElementById("summary");
+summary.className = "summary " + (failed.length ? "bad" : "ok");
+summary.textContent = failed.length
+  ? `Провалено ${failed.length} из ${results.length}`
+  : `Все ${results.length} тестов прошли`;
+
+document.getElementById("results").innerHTML = results
+  .map(
+    (r) =>
+      `<li class="${r.ok ? "ok" : "bad"}"><b>${r.ok ? "✓" : "✕"}</b>${r.name}${
+        r.err ? `<small>${r.err}</small>` : ""
+      }</li>`
+  )
+  .join("");
+
+console.log(`TESTS: ${results.length - failed.length}/${results.length} passed`);
+</script>
+</body>
+</html>
