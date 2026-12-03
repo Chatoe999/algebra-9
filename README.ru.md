@@ -122,6 +122,9 @@
   ведёт на соответствующий курс внутри приложения.
 - **Лицензия** — MIT, поэтому проект можно добавлять в open-source каталоги
   и позже разместить на домене `*.js.org`.
+- **Пакет для RuStore** — готовая иконка 512×512, пять скриншотов 1080×1920,
+  описание на русском и английском, ответы для раздела «Безопасность данных»,
+  инструкция по сборке APK/AAB и шаблон Digital Asset Links в `docs/rustore/`.
 
 Бесплатное распространение: GitHub Pages (уже используется), GitHub Releases,
 RuStore, Samsung Galaxy Store, Huawei AppGallery, IzzyOnDroid, Microsoft Store
@@ -197,6 +200,7 @@ docs/
   banner-*.png        баннеры для README
   social-preview.png  обложка репозитория для соцсетей (загрузить в Settings)
   screenshots/        скриншоты приложения
+  rustore/            иконка, скриншоты, описание и сборка для RuStore
 ```
 
 ## Как добавить тему

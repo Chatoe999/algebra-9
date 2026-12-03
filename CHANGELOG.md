@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
   - `robots.txt`, `sitemap.xml`, Open Graph, Twitter Card, `hreflang` and
     JSON-LD `SoftwareApplication` metadata;
   - six static SEO pages for key search queries in `topics/`;
+  - RuStore listing pack in `docs/rustore/`: icon, five screenshots, listing
+    copy, data-safety answers and an APK/AAB build guide;
   - MIT license.
 - Fixed service-worker navigation caching so static pages do not overwrite the
   app shell in the offline cache.

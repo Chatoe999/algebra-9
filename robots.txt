@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /algebra-9/tests.html
+Disallow: /algebra-9/docs/
 
 Sitemap: https://chatoe999.github.io/algebra-9/sitemap.xml

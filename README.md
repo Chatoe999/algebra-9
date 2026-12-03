@@ -121,6 +121,9 @@ The app is ready to publish as a static site:
   the matching course inside the app.
 - **License** — MIT, so the project can be listed in open-source catalogs and
   hosted on a `*.js.org` domain later.
+- **RuStore package** — ready 512×512 icon, five 1080×1920 screenshots,
+  Russian and English listing copy, data-safety answers, an APK/AAB build guide
+  and a Digital Asset Links template in `docs/rustore/`.
 
 Free distribution: GitHub Pages (already used), GitHub Releases, RuStore,
 Samsung Galaxy Store, Huawei AppGallery, IzzyOnDroid, Microsoft Store via
@@ -196,6 +199,7 @@ docs/
   banner-*.png        README banners
   social-preview.png  repository social preview (upload in Settings)
   screenshots/        app screenshots
+  rustore/            RuStore icon, screenshots, listing and build guide
 ```
 
 ## How to add a topic
