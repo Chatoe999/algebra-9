@@ -1,8 +1,11 @@
 {
+  "id": "./",
   "name": "Algebra 9 — understanding trainer",
   "short_name": "Algebra 9",
   "description": "Interactive algebra trainer for grade 9: theory, step-by-step examples and practice. Интерактивный тренажёр по алгебре для 9 класса.",
-  "lang": "en",
+  "lang": "ru",
+  "dir": "ltr",
+  "categories": ["education"],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -33,6 +36,36 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "docs/screenshots/mobile-catalog.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Темы курса"
+    },
+    {
+      "src": "docs/screenshots/catalog-ru.png",
+      "sizes": "1280x1180",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Каталог тем"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Тренажёр ОГЭ",
+      "short_name": "ОГЭ",
+      "url": "./index.html#/oge",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Все уроки",
+      "short_name": "Уроки",
+      "url": "./index.html#/lessons",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

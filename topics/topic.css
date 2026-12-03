@@ -1,0 +1,130 @@
+/* Общий стиль статических страниц тем. */
+
+.seo-shell {
+  width: min(780px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 64px;
+}
+
+.seo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 4px 0 18px;
+}
+
+.seo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.seo-brand .mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.seo-hero {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff, var(--accent-soft));
+  box-shadow: var(--shadow-soft);
+}
+
+.seo-hero h1 { margin: 6px 0 10px; }
+.seo-hero .lead { color: var(--ink-2); font-size: 16.5px; }
+
+.seo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seo-meta span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--line);
+}
+
+.seo-section { margin-top: 30px; }
+.seo-section h2 { font-size: 22px; margin-bottom: 12px; }
+
+.seo-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.seo-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.seo-example {
+  font-family: var(--serif);
+  font-size: 20px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.seo-steps { display: grid; gap: 10px; margin-top: 14px; }
+.seo-step { display: flex; gap: 12px; align-items: flex-start; color: var(--ink-2); }
+.seo-step b { color: var(--accent-ink); flex: none; }
+
+.seo-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 32px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.seo-cta h2 { font-size: 21px; }
+.seo-cta p { margin-top: 4px; color: rgba(255, 255, 255, 0.72); font-size: 14px; }
+.seo-cta .btn { background: #fff; color: var(--ink); flex: none; }
+
+.seo-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.seo-foot a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .seo-top { flex-direction: column; align-items: flex-start; }
+  .seo-hero { padding: 22px; }
+  .seo-cta { flex-direction: column; align-items: flex-start; }
+  .seo-cta .btn { width: 100%; justify-content: center; }
+}

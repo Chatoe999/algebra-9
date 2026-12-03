@@ -119,6 +119,11 @@ export function renderProfile(root, courses) {
           <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">${icon("trash")} ${t("profile.reset")}</button>
         </div>
       </div>
+      <div class="app-foot-links">
+        <a href="privacy.html">${t("footer.privacy")}</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Chatoe999/algebra-9" target="_blank" rel="noopener">${t("footer.source")}</a>
+      </div>
     </section>
   `;
 

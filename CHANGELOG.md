@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented here.
 
+## 1.3.0 — 2026-12-03
+
+- Added a launch kit for publishing and promotion:
+  - in-app **Install** prompt with iOS and desktop instructions;
+  - **Share** buttons for the app and for OGE results, with a generated
+    result image when the browser supports file sharing;
+  - bilingual **privacy policy** at `privacy.html`;
+  - `robots.txt`, `sitemap.xml`, Open Graph, Twitter Card, `hreflang` and
+    JSON-LD `SoftwareApplication` metadata;
+  - six static SEO pages for key search queries in `topics/`;
+  - MIT license.
+- Fixed service-worker navigation caching so static pages do not overwrite the
+  app shell in the offline cache.
+- Updated the offline cache to `algebra9-v8`; the privacy page is available
+  offline too.
+
 ## 1.2.0 — 2026-12-02
 
 - Added four topics, fully translated into English:

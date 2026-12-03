@@ -8,6 +8,7 @@ import {
 } from "../state.js";
 import { icon, fmt } from "../ui.js";
 import { t, plural, tagLabel, letters, joinPair, formatDate } from "../i18n.js";
+import { shareResult } from "../pwa.js";
 
 const DURATION_MS = 15 * 60 * 1000;
 const VARIANT_SIZE = 10;
@@ -372,6 +373,7 @@ function renderResult(root, courses) {
       </div>
       <div class="btn-row" style="justify-content:center">
         <button class="btn btn-primary" id="oge-again" type="button">${icon("refresh")} ${t("oge.again")}</button>
+        <button class="btn btn-ghost" id="oge-share" type="button">${icon("share")} ${t("oge.share")}</button>
         <a class="btn btn-ghost" href="#/errors">${t("common.errorsDiary")}</a>
         <a class="btn btn-ghost" href="#/">${t("done.toTopics")}</a>
       </div>
@@ -381,6 +383,10 @@ function renderResult(root, courses) {
   root.querySelector("#oge-again").addEventListener("click", () => {
     session = null;
     renderOge(root, courses);
+  });
+
+  root.querySelector("#oge-share").addEventListener("click", () => {
+    shareResult({ score, total });
   });
 }
 

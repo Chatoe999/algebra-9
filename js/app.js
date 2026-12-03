@@ -8,9 +8,11 @@ import { renderLesson, renderDone } from "./views/lesson.js";
 import { renderOge } from "./views/oge.js";
 import { renderErrors } from "./views/errors.js";
 import { renderProfile } from "./views/profile.js";
+import { initPwa } from "./pwa.js";
 
 const main = document.getElementById("main");
 
+initPwa();
 touchStreak();
 
 function parseHash() {

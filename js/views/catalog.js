@@ -140,5 +140,28 @@ export function renderCatalog(root, courses) {
       ${icon("bulb")}
       <span>${t("catalog.note")}</span>
     </div>
+
+    <section class="section">
+      <div class="app-cta-card">
+        <span class="app-cta-ico">${icon("phone")}</span>
+        <div class="app-cta-text">
+          <b>${t("catalog.installTitle")}</b>
+          <p>${t("catalog.installText")}</p>
+        </div>
+        <div class="app-cta-actions">
+          <button class="btn btn-primary btn-sm" type="button" data-app-action="install">
+            ${icon("download")} ${t("catalog.installBtn")}
+          </button>
+          <button class="btn btn-ghost btn-sm" type="button" data-app-action="share">
+            ${icon("share")} ${t("catalog.shareBtn")}
+          </button>
+        </div>
+      </div>
+      <div class="app-foot-links">
+        <a href="privacy.html">${t("footer.privacy")}</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://github.com/Chatoe999/algebra-9" target="_blank" rel="noopener">${t("footer.source")}</a>
+      </div>
+    </section>
   `;
 }

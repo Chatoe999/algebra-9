@@ -1,9 +1,10 @@
 /* Офлайн-кэш приложения. Версию поднимать при изменении файлов. */
-const CACHE = "algebra9-v6";
+const CACHE = "algebra9-v8";
 
 const ASSETS = [
   "./",
   "index.html",
+  "privacy.html",
   "manifest.webmanifest",
   "icon.svg",
   "icon-192.png",
@@ -16,6 +17,7 @@ const ASSETS = [
   "js/state.js",
   "js/ui.js",
   "js/i18n.js",
+  "js/pwa.js",
   "js/graph.js",
   "js/math/parser.js",
   "js/math/check.js",
@@ -81,10 +83,12 @@ self.addEventListener("fetch", (event) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put("index.html", copy)).catch(() => {});
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match("index.html"))
+        .catch(() =>
+          caches.match(req).then((hit) => hit || caches.match("index.html"))
+        )
     );
     return;
   }

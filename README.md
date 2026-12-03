@@ -107,6 +107,26 @@ HTML, CSS and ES modules. Install it on your phone and it keeps working offline.
 - **Installable PWA** — manifest, icons, service worker and a full offline
   cache.
 
+## Publishing and SEO
+
+The app is ready to publish as a static site:
+
+- **Install prompt** — the catalog offers an install button with separate iOS
+  and desktop instructions, plus a share button.
+- **Privacy policy** — `privacy.html`, bilingual, no personal data collected.
+- **Search metadata** — canonical URL, Open Graph, Twitter Card, `hreflang`,
+  JSON-LD `SoftwareApplication`, `robots.txt` and `sitemap.xml`.
+- **Static topic pages** — `topics/` contains six pages for search queries such
+  as “квадратные уравнения 9 класс” and “задачи ОГЭ шины”. Each page links to
+  the matching course inside the app.
+- **License** — MIT, so the project can be listed in open-source catalogs and
+  hosted on a `*.js.org` domain later.
+
+Free distribution: GitHub Pages (already used), GitHub Releases, RuStore,
+Samsung Galaxy Store, Huawei AppGallery, IzzyOnDroid, Microsoft Store via
+PWABuilder and Itch.io. Google Play requires a one-time **$25** developer
+registration and an Android package (TWA via PWABuilder or Bubblewrap).
+
 ## Run locally
 
 No build step, Node.js or internet connection is required: these are static
@@ -145,9 +165,14 @@ They cover:
 
 ```
 index.html            shell, header, bottom navigation
+privacy.html          bilingual privacy policy
 manifest.webmanifest  PWA manifest
 sw.js                 offline cache
 tests.html            browser tests for the engine and content
+robots.txt            crawler rules
+sitemap.xml           sitemap for search engines
+LICENSE               MIT license
+topics/               static SEO pages for key search queries
 css/
   tokens.css          colors, shadows, typography (light and dark themes)
   base.css            reset, header, navigation
@@ -155,6 +180,7 @@ css/
 js/
   app.js              router and bootstrap
   i18n.js             RU/EN interface strings, plurals, dates
+  pwa.js              install prompt, share, result image
   state.js            localStorage progress, XP, streak, mistakes, OGE
   ui.js               icons, toasts, number formatting
   graph.js            custom SVG graph with sliders and vertex dragging
