@@ -9,7 +9,7 @@ main locale because the course follows the Russian grade 9 / OGE programme.
 Algebra 9: Trainer
 ```
 
-19 characters. RuStore limit — 30.
+18 characters. RuStore limit — 30.
 
 ## Short description
 
@@ -17,7 +17,7 @@ Algebra 9: Trainer
 Short lessons, practice and an OGE trainer for grade 9 algebra
 ```
 
-64 characters. RuStore limit — 80.
+62 characters. RuStore limit — 80.
 
 ## Full description
 
