@@ -19,7 +19,9 @@ All notable changes to this project are documented here.
   app shell in the offline cache.
 - Fixed the OGE score counter so it updates immediately after a correct
   answer, not only after moving to the next task.
-- Updated the offline cache to `algebra9-v9`; the privacy page is available
+- Stopped answer-format hints from giving away the answer: placeholders and
+  tips now show the format with dots, not a ready-made value.
+- Updated the offline cache to `algebra9-v10`; the privacy page is available
   offline too.
 
 ## 1.2.0 — 2026-12-02

@@ -20,6 +20,15 @@ function answerText(task) {
   return String(task.answer);
 }
 
+// Подсказываем только формат ответа. Значение из ask.placeholder не берём:
+// в старых материалах там бывает записан сам ответ.
+function answerPlaceholder(kind) {
+  if (kind === "number") return t("lesson.placeholderNumber");
+  if (kind === "interval") return t("lesson.placeholderInterval");
+  if (kind === "pair") return t("lesson.placeholderPair");
+  return t("lesson.placeholderExpression");
+}
+
 function stepperHtml(course, current) {
   return course.modules
     .map((m, i) => {
@@ -323,14 +332,7 @@ export function renderLesson(root, course, index) {
       input.className = "answer-input";
       input.type = "text";
       input.inputMode = "text";
-      input.placeholder =
-        task.kind === "number"
-          ? t("lesson.placeholderNumber")
-          : task.kind === "interval"
-            ? t("lesson.placeholderInterval")
-            : task.kind === "pair"
-              ? t("lesson.placeholderPair")
-              : t("lesson.placeholderExpression");
+      input.placeholder = answerPlaceholder(task.kind);
       input.autocomplete = "off";
       input.spellcheck = false;
       input.setAttribute("aria-label", t("lesson.answerAria"));
@@ -483,7 +485,7 @@ function renderExample(block) {
         <label>${ask.label || t("lesson.stepLabel")}</label>
         <div class="step-check-row">
           <input class="answer-input step-input" type="text" autocomplete="off" spellcheck="false"
-                 placeholder="${ask.placeholder || t("lesson.stepPlaceholder")}" aria-label="${t("lesson.stepAria", { n: i + 1 })}" />
+                 placeholder="${answerPlaceholder(ask.kind)}" aria-label="${t("lesson.stepAria", { n: i + 1 })}" />
           <button class="btn btn-primary btn-sm" type="button">${t("common.check")}</button>
         </div>
         <div class="step-feedback"></div>
