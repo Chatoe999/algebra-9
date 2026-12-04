@@ -17,7 +17,9 @@ All notable changes to this project are documented here.
   - MIT license.
 - Fixed service-worker navigation caching so static pages do not overwrite the
   app shell in the offline cache.
-- Updated the offline cache to `algebra9-v8`; the privacy page is available
+- Fixed the OGE score counter so it updates immediately after a correct
+  answer, not only after moving to the next task.
+- Updated the offline cache to `algebra9-v9`; the privacy page is available
   offline too.
 
 ## 1.2.0 — 2026-12-02

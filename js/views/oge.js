@@ -234,6 +234,12 @@ function renderRunner(root, courses) {
     session.answerState = { given, result };
     if (result.ok) session.correct++;
     session.answers.push({ taskId: task.id, given, ok: result.ok });
+    const scoreEl = root.querySelector(".oge-score");
+    if (scoreEl) {
+      scoreEl.innerHTML = `${icon("check")} ${t("oge.correctCount", {
+        n: session.correct,
+      })}`;
+    }
     lock();
     if (result.ok) {
       feedback.innerHTML = `<div class="feedback ok">${icon("check")} ${t("oge.correctFeedback")}</div>`;

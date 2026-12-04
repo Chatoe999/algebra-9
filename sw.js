@@ -1,5 +1,5 @@
 /* Офлайн-кэш приложения. Версию поднимать при изменении файлов. */
-const CACHE = "algebra9-v8";
+const CACHE = "algebra9-v9";
 
 const ASSETS = [
   "./",
