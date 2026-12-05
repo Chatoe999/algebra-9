@@ -94,6 +94,22 @@ bubblewrap build --skipPwaValidation
 Результат — `app-release-signed.apk` и `app-release-bundle.aab`. Для RuStore
 загружается APK; AAB не нужен.
 
+## Готовый файл 1.3.0
+
+```text
+Algebra9/build/Algebra9-1.3.0.apk
+1.1 МБ
+SHA-256: bb0bd70a98be7b2f3cee4b44793d6c506730e68f8ffdcc1ecb04cf315f7aaa24
+```
+
+Проверено `apksigner`: подпись v2/v3, сертификат `41:93:9D:...:23:24`.
+`minSdk 24`, `targetSdk 36`, `versionCode 1`, `versionName 1.3.0`.
+Разрешений на камеру, микрофон, геолокацию, уведомления и доступ к файлам
+нет. Уведомления в TWA отключены: приложению они не нужны.
+
+После любой пересборки SHA-256 изменится — сверяйтесь с файлом, который
+загружаете. Для RuStore нужен именно `Algebra9-1.3.0.apk`, не AAB.
+
 Не коммитьте `android.keystore`, `*.jks`, `.secrets/`, пароли и `build/`.
 
 ## Подпись APK
@@ -128,7 +144,9 @@ SHA256: 41:93:9D:1F:05:95:9C:5D:2C:B5:9A:D5:DE:3D:BB:37:01:7C:A2:38:B8:11:FF:78:
 https://chatoe999.github.io/.well-known/assetlinks.json
 ```
 
-Он лежит в отдельном репозитории
+Точная копия — `assetlinks.template.json` в этой папке (несмотря на имя, там
+уже актуальные package name и отпечаток). Опубликованный файл лежит в
+отдельном репозитории
 <https://github.com/Chatoe999/chatoe999.github.io> (ветка `main`, корень).
 Важно: в корне есть `.nojekyll`, иначе GitHub Pages не отдаёт папки,
 начинающиеся с точки, и файл возвращает `404`.
