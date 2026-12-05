@@ -90,6 +90,9 @@ bubblewrap build --skipPwaValidation
 `twa-manifest.json` и `app/build.gradle` должны быть `appVersionName 1.3.0`
 и `appVersionCode 1`. Важно: `bubblewrap update` без `--skipVersionUpgrade`
 поднимает versionCode, поэтому для правки версии меняйте оба файла вручную.
+Если после `bubblewrap update` в `app/src/main/AndroidManifest.xml` снова
+появился `POST_NOTIFICATIONS`, удалите эту строку: уведомления приложению
+не нужны, и в собранном APK этого разрешения нет.
 
 Результат — `app-release-signed.apk` и `app-release-bundle.aab`. Для RuStore
 загружается APK; AAB не нужен.
