@@ -16,7 +16,8 @@
 | Start URL | `https://chatoe999.github.io/algebra-9/` |
 | versionName | `1.3.0` |
 | versionCode | `1` |
-| minSdk | 23 (Android 6) |
+| minSdk | 24 (Android 7) |
+| targetSdk | 36 |
 | Иконка | `icon-512.png` |
 | Политика | `https://chatoe999.github.io/algebra-9/privacy.html` |
 
@@ -46,102 +47,91 @@
 PWABuilder может выдать неподписанный APK. Тогда подпишите его вручную
 командами из раздела «Подпись APK».
 
-## Вариант 2 — Bubblewrap (локально)
+## Вариант 2 — Bubblewrap (так собран текущий APK)
 
-Нужны Node.js 18+, JDK 17 и Android SDK. Bubblewrap может скачать SDK сам.
+Сборка делалась на Linux без системной Java. Все инструменты лежат вне
+репозитория, в `/tmp/opencode/android-build`:
 
-```bash
-npm install -g @bubblewrap/cli
-bubblewrap init --manifest https://chatoe999.github.io/algebra-9/manifest.webmanifest
-```
+- Temurin JDK 17 — `/tmp/opencode/android-build/jdk`;
+- Android SDK: `platform-tools`, `platforms;android-36`,
+  `build-tools;36.1.0` — `/tmp/opencode/android-build/sdk`;
+- Bubblewrap CLI 1.28.1 — `/tmp/opencode/android-build/npm/node_modules/.bin/bubblewrap`;
+- готовый Android-проект TWA — `/tmp/opencode/android-build/twa`.
 
-Ответы на вопросы:
+`JAVA_HOME` и `ANDROID_HOME` указывают на эти папки, а пути к JDK/SDK записаны
+в `~/.bubblewrap/config.json`. После перезагрузки `/tmp` может очиститься —
+тогда инструменты нужно скачать заново, но готовый APK и keystore уже лежат
+в репозитории (keystore — только локально, см. ниже).
 
-- Application ID: `ru.algebra9.trainer`
-- App name: `Алгебра 9`
-- Short name: `Алгебра 9`
-- Start URL: `https://chatoe999.github.io/algebra-9/`
-- Display mode: `standalone`
-- Min SDK: `23`
-- Version name: `1.3.0`
-- Version code: `1`
-
-Затем:
+Инициализация проекта (один раз):
 
 ```bash
-bubblewrap build
+bubblewrap init \
+  --manifest=https://chatoe999.github.io/algebra-9/manifest.webmanifest \
+  --directory=/tmp/opencode/android-build/twa
 ```
 
-В папке появятся `app-release-signed.apk` и `app-release-bundle.aab`.
-Для RuStore загружайте APK. Если хотите AAB, сначала прочитайте требования
-RuStore к подписи AAB: в консоли подпись добавляется отдельно.
+Ответы: Application ID `ru.algebra9.trainer`, имена `Алгебра 9 — тренажёр`
+и `Алгебра 9`, стартовый URL `/algebra-9/index.html`, `standalone`,
+keystore `Algebra9/.secrets/algebra9.keystore`, alias `algebra9`.
 
-Не коммитьте `android.keystore`, `*.jks`, пароли и файлы из `build/`.
+Сборка:
+
+```bash
+cd /tmp/opencode/android-build/twa
+export JAVA_HOME=/tmp/opencode/android-build/jdk
+export ANDROID_HOME=/tmp/opencode/android-build/sdk
+export BUBBLEWRAP_KEYSTORE_PASSWORD="$(cat ~/OpenCode/Algebra9/.secrets/keystore-password.txt)"
+export BUBBLEWRAP_KEY_PASSWORD="$BUBBLEWRAP_KEYSTORE_PASSWORD"
+bubblewrap build --skipPwaValidation
+```
+
+Пароли в командах не хранятся: они читаются из `.secrets/`. В
+`twa-manifest.json` и `app/build.gradle` должны быть `appVersionName 1.3.0`
+и `appVersionCode 1`. Важно: `bubblewrap update` без `--skipVersionUpgrade`
+поднимает versionCode, поэтому для правки версии меняйте оба файла вручную.
+
+Результат — `app-release-signed.apk` и `app-release-bundle.aab`. Для RuStore
+загружается APK; AAB не нужен.
+
+Не коммитьте `android.keystore`, `*.jks`, `.secrets/`, пароли и `build/`.
 
 ## Подпись APK
 
-Если APK уже подписан PWABuilder или Bubblewrap, этот раздел можно пропустить.
+APK подписывает Bubblewrap при сборке. Отпечаток ключа:
+
+```text
+SHA256: 41:93:9D:1F:05:95:9C:5D:2C:B5:9A:D5:DE:3D:BB:37:01:7C:A2:38:B8:11:FF:78:C3:72:C1:24:E2:F2:23:24
+```
+
 Проверить подпись:
 
 ```bash
-apksigner verify --print-certs algebra9-1.3.0.apk
+/tmp/opencode/android-build/sdk/build-tools/36.1.0/apksigner verify --print-certs \
+  app-release-signed.apk
 ```
 
-Создать ключ (один раз, сохранить в надёжном месте):
+Ключ уже создан: `Algebra9/.secrets/algebra9.keystore`, alias `algebra9`,
+пароль — в `Algebra9/.secrets/keystore-password.txt`. Обе папки в
+`.gitignore`; в резервную копию нужно положить **и keystore, и пароль**.
+Потеря ключа означает, что обновить опубликованное приложение нельзя.
 
-```bash
-keytool -genkeypair -v \
-  -keystore algebra9-release.keystore \
-  -alias algebra9 \
-  -keyalg RSA \
-  -keysize 2048 \
-  -validity 10000
-```
-
-Подписать:
-
-```bash
-apksigner sign \
-  --ks algebra9-release.keystore \
-  --ks-key-alias algebra9 \
-  --out algebra9-1.3.0.apk \
-  app-release-unsigned.apk
-```
-
-`apksigner` лежит в Android SDK, например:
-`~/Android/Sdk/build-tools/35.0.0/apksigner`.
+Если ключ всё-таки потерян, остаётся только новый package name и новая
+карточка в RuStore. Не пересоздавайте keystore «на всякий случай».
 
 ## Digital Asset Links
 
-Без этого файла TWA может открываться с адресной строкой Chrome. Для RuStore
-это не блокер, но выглядит хуже.
-
-1. Узнайте SHA-256 отпечаток ключа:
-
-```bash
-keytool -list -v \
-  -keystore algebra9-release.keystore \
-  -alias algebra9
-```
-
-2. Возьмите `assetlinks.template.json` и замените:
-   - `ru.algebra9.trainer` — если меняли package name;
-   - `AA:BB:...` — на отпечаток из `SHA256:`.
-
-3. Разместите файл по адресу:
+Без этого файла TWA открывается с адресной строкой Chrome. Файл уже
+опубликован:
 
 ```text
 https://chatoe999.github.io/.well-known/assetlinks.json
 ```
 
-Это **корень origin**, а не папка `/algebra-9/`. Для project-страницы GitHub
-Pages корень недоступен из этого репозитория. Варианты:
-
-- создать отдельный публичный репозиторий `chatoe999.github.io` и положить туда
-  `.well-known/assetlinks.json`;
-- подключить свой домен и положить файл в его корень;
-- временно оставить без assetlinks: приложение установится, но может показывать
-  адресную строку.
+Он лежит в отдельном репозитории
+<https://github.com/Chatoe999/chatoe999.github.io> (ветка `main`, корень).
+Важно: в корне есть `.nojekyll`, иначе GitHub Pages не отдаёт папки,
+начинающиеся с точки, и файл возвращает `404`.
 
 Проверка:
 
@@ -149,7 +139,9 @@ Pages корень недоступен из этого репозитория. 
 curl -i https://chatoe999.github.io/.well-known/assetlinks.json
 ```
 
-Ответ должен быть `200` и `Content-Type: application/json`.
+Ответ должен быть `200`, `Content-Type: application/json`, а отпечаток в
+файле — совпадать с `SHA256` из раздела «Подпись APK». Если ключ или package
+name когда-нибудь изменятся, файл нужно обновить и подождать пару минут.
 
 ## Проверка APK
 

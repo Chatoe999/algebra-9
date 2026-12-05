@@ -40,20 +40,18 @@
 ## Важно про APK
 
 Сайт — это PWA, а не готовый APK. Для RuStore нужен установочный файл
-Android. Его можно собрать бесплатно через PWABuilder или Bubblewrap:
-это обёртка Trusted Web Activity вокруг того же сайта.
+Android. Он уже собран бесплатно через Bubblewrap: это Trusted Web Activity
+вокруг того же сайта.
 
-Минимальный набор для сборки:
-
-- package name: `ru.algebra9.trainer` (можно заменить, но потом не менять);
-- versionName: `1.3.0`;
-- versionCode: `1`;
-- minSdk: 21 или выше;
-- иконка: `icon-512.png`;
+- APK: `build/Algebra9-1.3.0.apk` (папка в `.gitignore`, файл не в git);
+- package name: `ru.algebra9.trainer`;
+- versionName: `1.3.0`, versionCode: `1`;
+- minSdk: 24 (Android 7), targetSdk: 36;
 - manifest: <https://chatoe999.github.io/algebra-9/manifest.webmanifest>;
 - start URL: <https://chatoe999.github.io/algebra-9/>.
 
-Если меняете package name, замените его и в `assetlinks.template.json`.
+Повторная сборка и проверка подписи — в `BUILD_ANDROID.md`. Keystore и
+пароль лежат только в `Algebra9/.secrets/`; их нельзя терять или коммитить.
 
 ## Контакты разработчика
 
@@ -94,7 +92,7 @@ Android. Его можно собрать бесплатно через PWABuild
 - RuStore не публикует PWA по ссылке: нужен APK/AAB.
 - Для аккаунта физического лица нужны резидентство РФ и Госуслуги.
 - Google Play не является бесплатным: там разовый взнос $25.
-- `assetlinks.json` для `chatoe999.github.io/algebra-9/` должен лежать в корне
-  origin `https://chatoe999.github.io/.well-known/assetlinks.json`. Для этого
-  нужен отдельный репозиторий `chatoe999.github.io` или свой домен.
+- `assetlinks.json` для `chatoe999.github.io/algebra-9/` лежит в корне
+  origin: <https://chatoe999.github.io/.well-known/assetlinks.json>.
+  Он опубликован из репозитория `Chatoe999/chatoe999.github.io`.
   Подробности — в `BUILD_ANDROID.md`.

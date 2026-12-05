@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Local signing secrets and build artifacts
+.secrets/
+build/
